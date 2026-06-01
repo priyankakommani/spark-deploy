@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Spark Deploy - Full Stack
 
-## Getting Started
+This app is the full-stack version of Spark Deploy. It keeps the same prompt -> preview -> deploy flow, and now uses Supabase for login plus optional project persistence.
 
-First, run the development server:
+The `web` app is not changed by this update.
+
+## What this app does
+
+- Lets a user sign up or log in with Supabase Auth.
+- Accepts a natural-language prompt and sends it to Gemini.
+- Generates a full-stack app response with `frontend` and `backend` code.
+- Builds an instant CodeSandbox preview.
+- Deploys the generated app to Vercel.
+- Stores generated projects in Supabase when storage is configured.
+
+## Flow
+
+1. Sign in on the landing screen.
+2. Enter a prompt.
+3. Generate a preview.
+4. Review the preview in the right panel.
+5. Deploy the app to Vercel.
+6. Revisit saved projects from the recent projects panel.
+
+## Environment Variables
+
+Create a `.env.local` file with:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+GEMINI_API_KEY=
+VERCEL_TOKEN=
+SUPABASE_URL=
+SUPABASE_SERVICE_ROLE_KEY=
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` now power both the login flow and the project history storage.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Supabase Setup
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the SQL in [supabase/schema.sql](./supabase/schema.sql) to create the storage table.
 
-## Learn More
+The table name is `spark_projects`.
+The auth flow uses the Supabase Auth admin and token endpoints, so no extra public auth key is required for this repo.
 
-To learn more about Next.js, take a look at the following resources:
+## Local Development
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm install
+npm run dev
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Then open `http://localhost:3000`.
 
-## Deploy on Vercel
+## Notes
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- The preview flow still uses CodeSandbox.
+- The deploy flow still uses Vercel.
+- Supabase is used for login, project persistence, and history.
+- The `web` app remains untouched.
